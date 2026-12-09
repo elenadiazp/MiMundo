@@ -1,0 +1,100 @@
+
+.header {
+  width: 100%;
+  background:#080808 70%;
+
+  padding: 20px 10px;
+  position: relative;
+  z-index: 100;
+  
+}
+
+.container {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+color: white;
+  text-decoration: none;
+}
+.logo:hover{
+    color:rgb(255, 220, 80);;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  
+}
+
+.nav a {
+  text-decoration: none;
+ color: white;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.nav a:hover {
+  color: rgb(255, 220, 80);
+}
+
+/* Botón hamburguesa */
+.menuButton {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menuButton span {
+  width: 26px;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 3px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+  .container {
+    width: 90%;
+  }
+
+  .menuButton {
+    display: flex;
+  }
+
+  .nav {
+    display: none;
+    background-color: #222;
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+    padding: 25px;
+
+    background: #212121;
+    color: white;
+
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .navOpen {
+    display: flex;
+  }
+}
