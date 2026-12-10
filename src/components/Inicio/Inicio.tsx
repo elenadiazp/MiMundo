@@ -5,6 +5,11 @@ import Image from "next/image";
 export default function Inicio() {
     return (
         <section className={styles.inicio}>
+            <div className={styles.particulas} aria-hidden="true">
+                {Array.from({ length: 25 }).map((_, i) => (
+                    <span key={i}></span>
+                ))}
+            </div>
 
             <div className={styles.fondo}>
                 <h1>Tu mundo</h1>
@@ -25,6 +30,11 @@ export default function Inicio() {
                     height={600}
                     priority
                 />
+            </div>
+
+            <div className={styles.scroll}>
+                <span>SCROLL</span>
+                <span className={styles.flecha}>↓</span>
             </div>
 
         </section>

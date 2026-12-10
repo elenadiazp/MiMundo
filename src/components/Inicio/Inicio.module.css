@@ -1,6 +1,255 @@
 
+
+/* PARTÍCULAS MÁGICAS */
+.particulas {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.particulas span {
+    position: absolute;
+    bottom: -20px;
+
+    width: 4px;
+    height: 4px;
+
+    background: #ffdf75;
+    border-radius: 50%;
+
+    opacity: 0;
+    box-shadow:
+        0 0 6px #ffcf40,
+        0 0 12px rgba(255, 190, 40, 0.7);
+
+    animation: particulaFlotante 9s linear infinite;
+}
+
+/* POSICIONES Y TAMAÑOS */
+.particulas span:nth-child(1) {
+    left: 5%;
+    animation-delay: 0s;
+    animation-duration: 10s;
+}
+
+.particulas span:nth-child(2) {
+    left: 12%;
+    width: 3px;
+    height: 3px;
+    animation-delay: 3s;
+    animation-duration: 12s;
+}
+
+.particulas span:nth-child(3) {
+    left: 20%;
+    width: 5px;
+    height: 5px;
+    animation-delay: 1s;
+    animation-duration: 11s;
+}
+
+.particulas span:nth-child(4) {
+    left: 28%;
+    animation-delay: 5s;
+    animation-duration: 13s;
+}
+
+.particulas span:nth-child(5) {
+    left: 35%;
+    width: 3px;
+    height: 3px;
+    animation-delay: 2s;
+    animation-duration: 9s;
+}
+
+.particulas span:nth-child(6) {
+    left: 43%;
+    animation-delay: 4s;
+    animation-duration: 12s;
+}
+
+.particulas span:nth-child(7) {
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    animation-delay: 1s;
+    animation-duration: 14s;
+}
+
+.particulas span:nth-child(8) {
+    left: 58%;
+    animation-delay: 6s;
+    animation-duration: 10s;
+}
+
+.particulas span:nth-child(9) {
+    left: 65%;
+    width: 3px;
+    height: 3px;
+    animation-delay: 2s;
+    animation-duration: 11s;
+}
+
+.particulas span:nth-child(10) {
+    left: 72%;
+    animation-delay: 4s;
+    animation-duration: 13s;
+}
+
+.particulas span:nth-child(11) {
+    left: 80%;
+    width: 5px;
+    height: 5px;
+    animation-delay: 0s;
+    animation-duration: 12s;
+}
+
+.particulas span:nth-child(12) {
+    left: 90%;
+    animation-delay: 3s;
+    animation-duration: 10s;
+}
+
+.particulas span:nth-child(13) {
+    left: 15%;
+    animation-delay: 7s;
+    animation-duration: 14s;
+}
+
+.particulas span:nth-child(14) {
+    left: 25%;
+    animation-delay: 6s;
+    animation-duration: 10s;
+}
+
+.particulas span:nth-child(15) {
+    left: 40%;
+    animation-delay: 8s;
+    animation-duration: 12s;
+}
+
+.particulas span:nth-child(16) {
+    left: 55%;
+    animation-delay: 5s;
+    animation-duration: 11s;
+}
+
+.particulas span:nth-child(17) {
+    left: 68%;
+    animation-delay: 9s;
+    animation-duration: 13s;
+}
+
+.particulas span:nth-child(18) {
+    left: 85%;
+    animation-delay: 7s;
+    animation-duration: 10s;
+}
+
+.particulas span:nth-child(19) {
+    left: 95%;
+    animation-delay: 4s;
+    animation-duration: 12s;
+}
+
+.particulas span:nth-child(20) {
+    left: 8%;
+    animation-delay: 9s;
+    animation-duration: 15s;
+}
+
+.particulas span:nth-child(21) {
+    left: 32%;
+    width: 6px;
+    height: 6px;
+    animation-delay: 3s;
+    animation-duration: 14s;
+}
+
+.particulas span:nth-child(22) {
+    left: 48%;
+    animation-delay: 10s;
+    animation-duration: 12s;
+}
+
+.particulas span:nth-child(23) {
+    left: 62%;
+    animation-delay: 8s;
+    animation-duration: 15s;
+}
+
+.particulas span:nth-child(24) {
+    left: 76%;
+    animation-delay: 11s;
+    animation-duration: 13s;
+}
+
+.particulas span:nth-child(25) {
+    left: 92%;
+    width: 6px;
+    height: 6px;
+    animation-delay: 6s;
+    animation-duration: 14s;
+}
+
+/* ANIMACIÓN */
+@keyframes particulaFlotante {
+    0% {
+        transform: translateY(0) translateX(0) scale(0.5);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: translateY(-50vh) translateX(20px) scale(1);
+        opacity: 0.7;
+    }
+
+    85% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(-100vh) translateX(-15px) scale(0.3);
+        opacity: 0;
+    }
+}
+
+/* RESPETAR PREFERENCIAS DE MOVIMIENTO */
+@media (prefers-reduced-motion: reduce) {
+    .particulas span {
+        animation: none;
+        opacity: 0.35;
+    }
+}
+.particulas {
+    z-index: 2;
+}
+
+.fondo {
+    z-index: 3;
+}
+
+.img {
+    z-index: 1;
+}
+
+.scroll {
+    z-index: 4;
+}
+:root {
+    --header-height: 70px;
+}
+
+/* SECCIÓN PRINCIPAL */
 .inicio {
     width: 100%;
+    height: calc(100svh - var(--header-height));
     min-height: 600px;
     padding: 40px 6%;
 
@@ -11,7 +260,6 @@
     position: relative;
     overflow: hidden;
 
-    /* Fondo negro con resplandor mostaza */
     background: radial-gradient(
         circle at 55% 50%,
         #b18a35 0%,
@@ -39,21 +287,30 @@
     font-size: clamp(3rem, 6vw, 6rem);
     color: white;
     line-height: 1.05;
+    
 }
 
-.fondo h2{
-  font-size: clamp(3rem, 6vw, 6rem);
+.fondo h2 {
+    font-size: clamp(3rem, 6vw, 6rem);
     color: rgb(255, 220, 80);
     line-height: 1.05;
+   
+}
+.fondo h1,
+.fondo h2 {
+    font-family: var(--font-fontdiner), cursive;
+    font-weight: 400;
 }
 .fondo p {
-    font-size: clamp(1.1rem, 2vw, 2rem);
-    color: #e0e0e0;
-    max-width: 550px;
-    margin-top: 20px;
+    font-size: clamp(1.1rem, 1.7vw, 1.5rem);
+    line-height: 1.6;
+    max-width: 680px;
+    color: #e8e4dc;
+    font-weight: 400;
+    margin-top: 1rem;
 }
 
-/* IMAGEN */
+/* IMAGEN DEL MAGO */
 .img {
     position: absolute;
     bottom: 0;
@@ -78,14 +335,63 @@
     object-position: bottom;
 }
 
-/* RESPONSIVE */
+/* INDICADOR SCROLL */
+.scroll {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    z-index: 3;
+    color: white;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+}
+
+.scroll span {
+    font-size: 0.8rem;
+}
+
+.flecha {
+    font-size: 1.8rem !important;
+    animation: bajar 1.5s infinite;
+}
+
+@keyframes bajar {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(8px);
+        opacity: 0.5;
+    }
+}
+
+/* TABLETS Y MÓVILES */
 @media (max-width: 768px) {
+
+    :root {
+        --header-height: 65px;
+    }
+
     .inicio {
+        height: calc(100svh - var(--header-height));
+        min-height: 550px;
+
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
+        align-items: center;
         text-align: center;
-        padding: 60px 6% 0;
-        gap: 30px;
+
+        padding: 35px 6% 0;
+        gap: 15px;
 
         background: radial-gradient(
             circle at 50% 65%,
@@ -96,24 +402,102 @@
         );
     }
 
+    /* TEXTO ARRIBA */
     .fondo {
+        flex: 0 0 auto;
         align-items: center;
+        width: 100%;
+    }
+
+    .fondo h1,
+    .fondo h2 {
+        font-size: clamp(2.8rem, 10vw, 4rem);
     }
 
     .fondo p {
-        max-width: 450px;
+        font-size: 1.1rem;
+        max-width: 350px;
+        margin-top: 10px;
     }
 
- .img {
+    /* SCROLL DEBAJO DEL TEXTO */
+    .scroll {
         position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+
+        margin-top: 5px;
+
+        z-index: 3;
+    }
+
+    /* MAGO EN LA PARTE INFERIOR */
+    .img {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+
         width: 100%;
-        height: 300px;
-        right: auto;
+        height: 60%;
+
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+
+        z-index: 1;
     }
 
     .mago {
         height: 100%;
-        max-width: 200%;
         width: auto;
+        max-width: 150%;
+
+        object-fit: contain;
+        object-position: bottom;
+    }
+}
+
+/* MÓVILES PEQUEÑOS */
+@media (max-width: 480px) {
+
+    .inicio {
+        padding-top: 25px;
+    }
+
+    .fondo h1,
+    .fondo h2 {
+        font-size: clamp(2.5rem, 11vw, 3.5rem);
+    }
+
+    .fondo p {
+        font-size: 1rem;
+        max-width: 300px;
+    }
+
+    .scroll {
+        margin-top: 5px;
+    }
+
+    .img {
+        height: 58%;
+    }
+
+    .mago {
+        max-width: 170%;
+    }
+}
+.mago {
+    animation: flotar 5s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
     }
 }
