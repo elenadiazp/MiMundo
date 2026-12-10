@@ -1,0 +1,270 @@
+
+/* SECCIÓN PRINCIPAL */
+
+.proyectos {
+    width: 100%;
+    height: 100svh;
+    min-height: 650px;
+
+    padding: 65px 7%;
+
+    display: grid;
+    grid-template-columns: 40% 60%;
+    align-items: center;
+
+    background: #e8edf1;
+    color: #252f3b;
+
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* COLUMNA IZQUIERDA */
+
+.info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+
+    padding-right: 35px;
+    z-index: 2;
+}
+
+.marca {
+    font-family: var(--font-manrope), sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #244b70;
+}
+
+.info h2 {
+    font-family: var(--font-fontdiner), cursive;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    line-height: 1.05;
+    color: #244b70;
+}
+
+.info h2 span {
+    color: #6686a3;
+}
+
+.info > p {
+    font-family: var(--font-manrope), sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 370px;
+    color: #454d56;
+}
+
+
+/* ETIQUETAS */
+
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.etiquetas span,
+.tecnologias span {
+    border: 1px solid #aebbc8;
+    border-radius: 30px;
+    padding: 6px 13px;
+
+    font-family: var(--font-manrope), sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+    color: #244b70;
+}
+
+
+/* TECNOLOGÍAS */
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.stack > span {
+    font-family: var(--font-manrope), sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #6686a3;
+}
+
+.stack div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+
+/* CARRUSEL */
+
+.carrusel {
+    width: 100%;
+    height: 570px;
+    position: relative;
+    min-width: 0;
+}
+
+
+/* CADA PROYECTO */
+
+.proyecto {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+
+/* IMAGEN */
+
+.imagen {
+    width: 100%;
+    height: 430px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* INFORMACIÓN DEL PROYECTO */
+
+.detalles {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+
+    margin-top: 15px;
+}
+
+.detalles h3 {
+    font-family: var(--font-cinzel), serif;
+    font-size: 1.35rem;
+    color: #244b70;
+}
+
+.detalles p {
+    font-family: var(--font-manrope), sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: #454d56;
+    margin-top: 6px;
+}
+
+.tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+
+/* CONTADOR Y PROGRESO */
+
+.navegacion {
+    position: absolute;
+    bottom: -30px;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    font-family: var(--font-manrope), sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: #244b70;
+}
+
+.linea {
+    width: 100px;
+    height: 1px;
+    background: #b6c1cb;
+    overflow: hidden;
+}
+
+.lineaActiva {
+    width: 100%;
+    height: 100%;
+    background: #244b70;
+    transform-origin: left center;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .proyectos {
+        height: auto;
+        min-height: 100svh;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 70px 6%;
+        gap: 45px;
+
+        overflow: hidden;
+    }
+
+    .info {
+        padding-right: 0;
+    }
+
+    .info h2 {
+        font-size: clamp(2.8rem, 12vw, 4rem);
+    }
+
+    .carrusel {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 55px;
+    }
+
+    .proyecto {
+        position: relative;
+        inset: auto;
+    }
+
+    .imagen {
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+
+    .detalles {
+        flex-direction: column;
+    }
+
+    .tecnologias {
+        justify-content: flex-start;
+    }
+
+    .navegacion {
+        display: none;
+    }
+}
